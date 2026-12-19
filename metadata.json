@@ -1,0 +1,6 @@
+{
+  "name": "Homework Alert",
+  "description": "ระบบบันทึกและแจ้งเตือนกำหนดส่งการบ้าน พร้อมจำนวนงานและบัญชีส่วนตัวที่ปลอดภัย",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

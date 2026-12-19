@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny everything outside user-scoped homework folders
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Read: Authenticated owner or Admin UID. Write/Delete: Owner only.
+    match /users/{userId}/homeworks/{homeworkId}/{fileName} {
+      allow read: if request.auth != null
+        && (request.auth.uid == userId || request.auth.uid == '43HbZmMizpOkxTBo0cYUTZ2h6Fk2');
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size > 0
+        && request.resource.size <= 25 * 1024 * 1024;
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
